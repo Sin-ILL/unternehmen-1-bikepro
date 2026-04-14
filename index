@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BikePro Süd GmbH – Fahrräder, E-Bikes und Zubehör</title>
+  <style>
+    :root {
+      --primary: #1f4d3a;
+      --secondary: #2f7a5b;
+      --accent: #d9efe5;
+      --dark: #1e1e1e;
+      --light: #f7f7f7;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      color: var(--dark);
+      background: #ffffff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .logo span {
+      color: #111827;
+      font-weight: normal;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    .hero {
+      min-height: 70vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.4)),
+        url('https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+      width: 100%;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      max-width: 700px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1rem;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .section-intro {
+      max-width: 850px;
+      color: #374151;
+      margin-bottom: 2rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    .facts {
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .fact-box {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      border-radius: 12px;
+    }
+
+    .fact-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .two-col img {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      min-height: 320px;
+    }
+
+    .locations {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .location-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      background: white;
+    }
+
+    .location-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .jobs {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .jobs ul {
+      margin-left: 1.2rem;
+      margin-top: 0.8rem;
+      color: #374151;
+    }
+
+    .news-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .news-item {
+      border-left: 4px solid var(--secondary);
+      padding: 1rem 1rem 1rem 1.25rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .news-item small {
+      color: var(--muted);
+    }
+
+    .cta {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: #111827;
+      color: #f3f4f6;
+      margin-top: 4rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+
+    footer h4 {
+      margin-bottom: 0.75rem;
+      color: white;
+    }
+
+    footer p,
+    footer li,
+    footer a {
+      color: #d1d5db;
+      font-size: 0.95rem;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 0.45rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #374151;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 900px) {
+      .two-col,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">Jetzt neu: BikePro Business Solutions für gewerbliche Flottenkunden in Süddeutschland</div>
+    <div class="nav">
+      <div class="logo">BikePro <span>Süd GmbH</span></div>
+      <nav class="nav-links">
+        <a href="#sortiment">Sortiment</a>
+        <a href="#unternehmen">Unternehmen</a>
+        <a href="#standorte">Standorte</a>
+        <a href="#services">Services</a>
+        <a href="#karriere">Karriere</a>
+        <a href="#news">Aktuelles</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Fahrradkompetenz für Süddeutschland – im Store, im Online-Shop und im professionellen Service</h1>
+      <p>
+        BikePro Süd steht für moderne Fahrradmobilität, persönliche Beratung und ein leistungsfähiges
+        Vertriebs- und Servicenetz. Mit mehreren Standorten in Bayern und Baden-Württemberg,
+        zentraler Lagerlogistik und einem breit ausgebauten Online-Shop beliefern wir Privat- und
+        Geschäftskunden überregional.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#unternehmen">Mehr über BikePro Süd</a>
+        <a class="btn btn-secondary" href="#sortiment">Zum Sortiment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sortiment">
+    <h2>Unser Sortiment</h2>
+    <p class="section-intro">
+      Ob Citybike, Mountainbike, E-Bike oder Zubehör: Unser Produktportfolio richtet sich an
+      anspruchsvolle Freizeitfahrer, Pendlerinnen, Familien und Unternehmen mit Mobilitätsbedarf.
+      In unseren Filialen und im Online-Shop finden Kundinnen und Kunden mehr als 3.500 sofort
+      verfügbare Artikel sowie saisonale Aktionssortimente.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1541625602330-2277a4c46182?auto=format&fit=crop&w=1200&q=80" alt="E-Bikes im Verkaufsraum" />
+        <div class="card-content">
+          <h3>E-Bikes & Trekkingräder</h3>
+          <p>Große Auswahl führender Markenmodelle für Alltag, Tour und Arbeitsweg – inklusive Probefahrt und Finanzierungsangeboten.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1200&q=80" alt="Mountainbike im Gelände" />
+        <div class="card-content">
+          <h3>Mountainbikes & Sport</h3>
+          <p>Performance-orientierte Fahrräder, Zubehör und Werkstattservices für ambitionierte Fahrerinnen und Fahrer.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=1200&q=80" alt="Lager mit Zubehör" />
+        <div class="card-content">
+          <h3>Zubehör & Ersatzteile</h3>
+          <p>Von Helmen über Fahrradcomputer bis zu Ersatzakkus: Unser Zentrallager versorgt Filialen und Versandgeschäft zuverlässig.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1200&q=80" alt="Servicewerkstatt" />
+        <div class="card-content">
+          <h3>Werkstatt & Service</h3>
+          <p>Inspektion, Reparatur, Software-Updates und Leasingservice für Privatkunden sowie gewerbliche Kundenflotten.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section facts">
+    <h2>BikePro Süd auf einen Blick</h2>
+    <p class="section-intro">
+      Seit dem Ausbau unseres Filial- und Versandmodells verbinden wir stationären Fachhandel mit
+      digitalem Vertrieb. Unser Anspruch: verlässliche Prozesse, schnelle Warenverfügbarkeit und hohe Beratungsqualität.
+    </p>
+
+    <div class="facts-grid">
+      <div class="fact-box">
+        <strong>4</strong>
+        Standorte in Süddeutschland
+      </div>
+      <div class="fact-box">
+        <strong>ca. 40</strong>
+        Mitarbeitende in Verkauf, Verwaltung, Lager und Werkstatt
+      </div>
+      <div class="fact-box">
+        <strong>3.500+</strong>
+        Artikel im Online-Shop und Filialsortiment
+      </div>
+      <div class="fact-box">
+        <strong>1</strong>
+        Zentrallager mit eigener Logistiksteuerung
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="unternehmen">
+    <div class="two-col">
+      <div>
+        <h2>Über uns</h2>
+        <p class="section-intro">
+          Die BikePro Süd GmbH ist ein mittelständisch geprägtes Handelsunternehmen mit Fokus auf
+          Fahrräder, E-Bikes, Zubehör und Servicedienstleistungen. Ausgehend vom Stammsitz in Augsburg
+          hat sich das Unternehmen in den vergangenen Jahren zu einem überregional tätigen Anbieter entwickelt.
+        </p>
+        <p style="margin-bottom: 1rem; color:#374151;">
+          Neben dem klassischen Verkauf vor Ort spielt der digitale Vertrieb eine zunehmend wichtige Rolle.
+          Der Online-Shop wird durch ein zentrales Warenwirtschaftssystem, abgestimmte Lagerprozesse und
+          eine eigene Versandabwicklung unterstützt. Dadurch kann BikePro Süd sowohl Einzelkunden als auch
+          gewerbliche Abnehmer, etwa kleinere Fuhrparks oder Leasingpartner, zuverlässig bedienen.
+        </p>
+        <p style="color:#374151;">
+          Im Unternehmen arbeiten Mitarbeitende in verschiedenen Bereichen zusammen: Verkauf,
+          Einkauf, Marketing, Kundenservice, Werkstatt, Lager, Logistik und Verwaltung. Die Standortleitung,
+          zentrale Koordination und Geschäftsführung sorgen für einheitliche Abläufe und Qualitätsstandards.
+        </p>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80" alt="Fahrradgeschäft mit Beratung" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="standorte">
+    <h2>Unsere Standorte</h2>
+    <p class="section-intro">
+      Kundennähe ist für uns zentral. Deshalb betreibt BikePro Süd mehrere Standorte mit abgestimmtem
+      Warenbestand und verbindlichen Serviceprozessen. Das zentrale Lager in Augsburg übernimmt dabei die
+      Versorgung des Filialnetzes sowie die Versandabwicklung für den Online-Shop.
+    </p>
+
+    <div class="locations">
+      <div class="location-box">
+        <h4>Augsburg (Zentrale)</h4>
+        <p>Verwaltung, Einkauf, Geschäftsführung, Marketing, Kundenservice und zentrale Koordination.</p>
+      </div>
+      <div class="location-box">
+        <h4>Ulm</h4>
+        <p>Verkaufsfiliale mit Werkstattannahme, Zubehörbereich und saisonalen Aktionsflächen.</p>
+      </div>
+      <div class="location-box">
+        <h4>Kempten</h4>
+        <p>Schwerpunkt E-Bikes und Trekkingräder, Leasingberatung für Firmen- und Privatkunden.</p>
+      </div>
+      <div class="location-box">
+        <h4>Rosenheim</h4>
+        <p>Regionale Vertriebsfläche mit Fokus auf Familien- und Freizeitmobilität.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2>Service, Logistik und digitale Prozesse</h2>
+    <p class="section-intro">
+      Damit Produkte schnell verfügbar sind und Beratungs- sowie Werkstatttermine effizient geplant werden können,
+      setzt BikePro Süd auf abgestimmte organisatorische Abläufe. Dazu gehören zentrale Bestellprozesse,
+      Lagerverwaltung, Filialversorgung und ein integrierter Online-Shop.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-content">
+          <h3>Zentrallager & Warenfluss</h3>
+          <p>Wareneingang, Lagerung, Kommissionierung und Versand werden über ein zentrales Lager gesteuert. Filialen werden regelmäßig beliefert.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-content">
+          <h3>Online-Shop</h3>
+          <p>Digitale Bestellabwicklung, Live-Bestandsanzeige, Zubehörpakete und Reservierungsoption für Filialabholung.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-content">
+          <h3>Werkstatttermine</h3>
+          <p>Online buchbare Inspektions- und Reparaturtermine mit Vorab-Erfassung von Fahrradtyp, Fehlerbild und Serviceumfang.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-content">
+          <h3>Geschäftskundenservice</h3>
+          <p>Betreuung von Dienstrad- und Flottenkunden, Angebotsabwicklung, Zubehörmanagement und Schulungen.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="karriere">
+    <h2>Karriere bei BikePro Süd</h2>
+    <p class="section-intro">
+      Wir wachsen weiter und suchen Menschen, die Handel, Service und Fahrradleidenschaft verbinden.
+      Unsere Teams arbeiten standortübergreifend zusammen – in Filiale, Lager, Werkstatt und Verwaltung.
+    </p>
+
+    <div class="jobs">
+      <h3 style="color: var(--primary); margin-bottom: 0.75rem;">Aktuelle Stellenbeispiele</h3>
+      <ul>
+        <li>Filialleitung (m/w/d) am Standort Ulm</li>
+        <li>Mitarbeiter/in Lager & Logistik (m/w/d) in Augsburg</li>
+        <li>Kaufmännische/r Sachbearbeiter/in E-Commerce (m/w/d)</li>
+        <li>Werkstattleitung Fahrradservice (m/w/d) in Kempten</li>
+        <li>Ausbildung Kaufmann/Kauffrau im Einzelhandel (m/w/d)</li>
+      </ul>
+      <p style="margin-top: 1rem; color:#4b5563;">
+        Unsere Personalplanung orientiert sich am weiteren Ausbau des Filialnetzes, an saisonalen Umsatzspitzen
+        und an der zunehmenden Bedeutung digitaler Vertriebswege.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <h2>Aktuelles</h2>
+    <div class="news-list">
+      <article class="news-item">
+        <small>12. März 2026</small>
+        <h3 style="margin: 0.35rem 0; color: var(--primary);">BikePro Süd erweitert Versandkapazitäten im Zentrallager Augsburg</h3>
+        <p>Zur besseren Versorgung der Filialen und zur schnelleren Bearbeitung von Online-Bestellungen wurde die Logistikfläche erweitert.</p>
+      </article>
+      <article class="news-item">
+        <small>28. Februar 2026</small>
+        <h3 style="margin: 0.35rem 0; color: var(--primary);">Neuer Standort in Rosenheim erfolgreich gestartet</h3>
+        <p>Mit dem vierten Standort stärkt BikePro Süd seine Präsenz in Süddeutschland und reagiert auf die wachsende Nachfrage.</p>
+      </article>
+      <article class="news-item">
+        <small>10. Januar 2026</small>
+        <h3 style="margin: 0.35rem 0; color: var(--primary);">Online-Shop mit neuer Reservierungsfunktion für Filialabholung</h3>
+        <p>Kundinnen und Kunden können ausgewählte Fahrräder jetzt online reservieren und innerhalb von 48 Stunden am Wunschstandort testen.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta">
+      <div>
+        <h2 style="color:white; margin-bottom: 0.5rem;">BikePro Süd – persönlich vor Ort, stark im Versand</h2>
+        <p style="max-width: 700px; color: #ecfdf5;">
+          Für Privatkunden, Firmenkunden und regionale Partner schaffen wir verlässliche Strukturen,
+          ein breites Sortiment und moderne Vertriebswege.
+        </p>
+      </div>
+      <a class="btn btn-primary" href="#kontakt">Kontakt aufnehmen</a>
+    </div>
+  </section>
+
+  <footer id="kontakt">
+    <div class="footer-grid">
+      <div>
+        <h4>BikePro Süd GmbH</h4>
+        <p>Fahrradhandel, Service und E-Commerce für Süddeutschland.</p>
+        <p style="margin-top:0.75rem;">Zentrale Augsburg<br>Meraner Straße 18<br>86165 Augsburg</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li>Telefon: 0821 4785 220</li>
+          <li>E-Mail: info@bikepro-sued.de</li>
+          <li>Service-Hotline: 0821 4785 221</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><a href="#unternehmen">Über uns</a></li>
+          <li><a href="#standorte">Standorte</a></li>
+          <li><a href="#karriere">Karriere</a></li>
+          <li><a href="#news">Aktuelles</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+          <li><a href="#">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 BikePro Süd GmbH – Alle Rechte vorbehalten.</div>
+  </footer>
+</body>
+</html>
